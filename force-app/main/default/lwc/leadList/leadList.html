@@ -1,0 +1,35 @@
+<template>
+    <lightning-card title="Lead List" icon-name="standard:lead">
+        
+        <template if:true={leads}>
+            <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Company</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <template for:each={leads} for:item="lead">
+                        <tr key={lead.Id}>
+                            <td>{lead.First_Name__c}</td>
+                            <td>{lead.Name}</td>
+                            <td>{lead.Company__c}</td>
+                            <td>{lead.Email__c}</td>
+                            <td>{lead.Phone__c}</td>
+                            <td>{lead.Status__c}</td>
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+        </template>
+
+        <template if:true={error}>
+            <p class="slds-text-color_error">Error loading leads</p>
+        </template>
+
+    </lightning-card>
+</template>
